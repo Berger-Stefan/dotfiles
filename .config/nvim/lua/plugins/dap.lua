@@ -5,19 +5,23 @@ return {
 			"rcarriga/nvim-dap-ui",
 			"nvim-neotest/nvim-nio",
 			"theHamsta/nvim-dap-virtual-text",
-			"julianolf/nvim-dap-lldb",
-			"mfussenegger/nvim-dap-python",
+			{ "mfussenegger/nvim-dap-python", lazy = true },
 		},
 		keys = {
-			{ "<F5>", function() require("dap").continue() end, desc = "Debug: Continue" },
-			{ "<F10>", function() require("dap").step_over() end, desc = "Debug: Step Over" },
-			{ "<F11>", function() require("dap").step_into() end, desc = "Debug: Step Into" },
-			{ "<F12>", function() require("dap").step_out() end, desc = "Debug: Step Out" },
-			{ "<leader>b", function() require("dap").toggle_breakpoint() end, desc = "Debug: Toggle Breakpoint" },
-			{ "<leader>B", function() require("dap").set_breakpoint(vim.fn.input('Breakpoint condition: ')) end, desc = "Debug: Conditional Breakpoint" },
-			{ "<leader>dr", function() require("dap").repl.open() end, desc = "Debug: Open REPL" },
-			{ "<leader>dl", function() require("dap").run_last() end, desc = "Debug: Run Last" },
-			{ "<leader>du", function() require("dapui").toggle() end, desc = "Debug: Toggle UI" },
+			{ "<leader>dd", function() require("dap").continue() end, desc = "Start / continue" },
+			{ "<leader>de", function() require("dap").terminate() end, desc = "Terminate" },
+			{ "<leader>db", function() require("dap").toggle_breakpoint() end, desc = "Toggle breakpoint" },
+			{ "<leader>dc", function() require("dap").continue() end, desc = "Continue" },
+			{ "<leader>di", function() require("dap").step_into() end, desc = "Step into" },
+			{ "<leader>do", function() require("dap").step_over() end, desc = "Step over" },
+			{ "<F5>", function() require("dap").continue() end, desc = "Continue" },
+			{ "<F10>", function() require("dap").step_over() end, desc = "Step over" },
+			{ "<F11>", function() require("dap").step_into() end, desc = "Step into" },
+			{ "<F12>", function() require("dap").step_out() end, desc = "Step out" },
+			{ "<leader>dB", function() require("dap").set_breakpoint(vim.fn.input('Breakpoint condition: ')) end, desc = "Conditional breakpoint" },
+			{ "<leader>dr", function() require("dap").repl.open() end, desc = "Open console" },
+			{ "<leader>dl", function() require("dap").run_last() end, desc = "Run last" },
+			{ "<leader>du", function() require("dapui").toggle() end, desc = "Toggle panels" },
 		},
 		config = function()
 			local dap = require("dap")
@@ -74,7 +78,7 @@ return {
 				dapui.close()
 			end
 
-			-- C/C++ configuration using lldb
+			-- C/C++ configuration using GDB
             dap.adapters.gdb = {
                 type = "executable",
                 command = "gdb",
@@ -105,7 +109,10 @@ return {
             dap.configurations.c = dap.configurations.cpp
 
 			-- Python configuration
-			require("dap-python").setup("python3")
+			local dap_python = require("dap-python")
+            -- The adapter runs in the managed runtime; debugged code uses the project Python.
+            dap_python.setup(vim.fn.stdpath("data") .. "/pyrepl-venv/bin/python")
+            dap_python.resolve_python = function() return require("user.python_env").python() end
 
 			-- Signs for breakpoints
 			vim.fn.sign_define("DapBreakpoint", { text = "🔴", texthl = "", linehl = "", numhl = "" })

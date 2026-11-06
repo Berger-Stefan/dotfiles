@@ -23,7 +23,7 @@ local function build_and_run_current_day()
 	-- Assume the executable lives at build/<day_dir>/<day_dir>
 	-- Adjust this mapping if your target name differs from the directory name.
 	local target_name = day_dir
-	local cmd = string.format("cd %s && cmake --build build && ./build/%s/%s", project_root, day_dir, target_name)
+	local cmd = string.format("cd %s && cmake --build build && ./build/%s/%s", vim.fn.shellescape(project_root), vim.fn.shellescape(day_dir), vim.fn.shellescape(target_name))
 
 	vim.cmd("!" .. cmd)
 end
@@ -49,23 +49,14 @@ map("n", "n", "nzzzv", { desc = "next search centered" })
 map("n", "N", "Nzzzv", { desc = "previous search centered" })
 
 -- build & run CMake target
-map("n", "<leader>dr", build_and_run_current_day, { desc = "Build and run current day" })
+map("n", "<leader>rr", build_and_run_current_day, { desc = "Build and run current day" })
 
 -- nvimtree
-map("n", "<leader>e", "<cmd>NvimTreeToggle<CR>", { desc = "nvimtree toggle window" })
--- map("n", "<leader>e", "<cmd>NvimTreeFocus<CR>", { desc = "nvimtree focus window"})
+map("n", "<leader>e", "<cmd>NvimTreeToggle<CR>", { desc = "Explorer" })
 
--- global lsp mappings
-map("n", "<leader>ds", vim.diagnostic.setloclist, { desc = "LSP diagnostic loclist" })
-
--- debugger
-vim.keymap.set("n", "<leader>dd", "<cmd>VimspectorLaunch<CR>", { desc = "Debug: Launch" })
-vim.keymap.set("n", "<leader>de", "<cmd>VimspectorReset<CR>", { desc = "Debug: End" })
-vim.keymap.set("n", "<leader>db", "<cmd>VimspectorToggleBreakpoint<CR>", { desc = "Debug: Breakpoint" })
-vim.keymap.set("n", "<leader>dc", "<cmd>VimspectorContinue<CR>", { desc = "Debug: Continue" })
-vim.keymap.set("n", "<leader>di", "<cmd>VimspectorStepInto<CR>", { desc = "Debug: Step Into" })
-vim.keymap.set("n", "<leader>do", "<cmd>VimspectorStepOver<CR>", { desc = "Debug: Step Over" })
-
+-- Diagnostics
+map("n", "<leader>xl", vim.diagnostic.setloclist, { desc = "Diagnostics list" })
+map("n", "<leader>xd", vim.diagnostic.open_float, { desc = "Line diagnostics" })
 
 -- lsp keybindings (on_attach)
 map("n", "gd", function()
@@ -77,7 +68,7 @@ end, { desc = "Hover documentation" })
 map("n", "gr", function()
 	vim.lsp.buf.references()
 end, { desc = "Show references" })
-map("n", "<leader>rn", function()
+map("n", "<leader>cr", function()
 	vim.lsp.buf.rename()
 end, { desc = "Rename symbol" })
 map("n", "<leader>ca", function()
@@ -89,37 +80,12 @@ end, { desc = "Previous diagnostic" })
 map("n", "]d", function()
 	vim.diagnostic.goto_next()
 end, { desc = "Next diagnostic" })
-map("n", "<leader>d", function()
-	vim.diagnostic.open_float()
-end, { desc = "Open diagnostic float" })
-map("n", "<leader>f", function()
-	vim.lsp.buf.format({ async = true })
-end, { desc = "Format buffer" })
-
 -- Comment
-map("n", "<leader>/", "gcc", { desc = "toggle comment", remap = true })
-map("v", "<leader>/", "gc", { desc = "toggle comment", remap = true })
+map("n", "<leader>/", "gcc", { desc = "Toggle comment", remap = true })
+map("v", "<leader>/", "gc", { desc = "Toggle comment", remap = true })
 
 -- remap save command
-map("n", "<leader>w", ":w<CR>")
-
--- telescope
-map("n", "<leader>fw", "<cmd>Telescope live_grep<CR>", { desc = "telescope live grep" })
-map("n", "<leader>fb", "<cmd>Telescope buffers<CR>", { desc = "telescope find buffers" })
-map("n", "<leader>fh", "<cmd>Telescope help_tags<CR>", { desc = "telescope help page" })
-map("n", "<leader>ma", "<cmd>Telescope marks<CR>", { desc = "telescope find marks" })
-map("n", "<leader>fo", "<cmd>Telescope oldfiles<CR>", { desc = "telescope find oldfiles" })
-map("n", "<leader>fz", "<cmd>Telescope current_buffer_fuzzy_find<CR>", { desc = "telescope find in current buffer" })
-map("n", "<leader>cm", "<cmd>Telescope git_commits<CR>", { desc = "telescope git commits" })
-map("n", "<leader>gt", "<cmd>Telescope git_status<CR>", { desc = "telescope git status" })
-map("n", "<leader>pt", "<cmd>Telescope terms<CR>", { desc = "telescope pick hidden term" })
-map("n", "<leader>ff", "<cmd>Telescope find_files<cr>", { desc = "telescope find files" })
-map(
-	"n",
-	"<leader>fa",
-	"<cmd>Telescope find_files follow=true no_ignore=true hidden=true<CR>",
-	{ desc = "telescope find all files" }
-)
+map("n", "<leader>w", "<cmd>write<CR>", { desc = "Save file" })
 
 -- remap brackets to german layout
 map("n", "ü", "[", { noremap = true })

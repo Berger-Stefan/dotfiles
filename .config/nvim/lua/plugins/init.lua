@@ -1,28 +1,4 @@
--- Import modular plugin configurations
-local lsp_config = require("plugins.lsp")
-local conform_config = require("plugins.conform")
-local ufo_config = require("plugins.ufo")
-local dap_config = require("plugins.dap")
-
--- Combine all plugin specs
 local specs = {}
-
--- Add modular configs
-for _, spec in ipairs(lsp_config) do
-	table.insert(specs, spec)
-end
-
-for _, spec in ipairs(conform_config) do
-	table.insert(specs, spec)
-end
-
-for _, spec in ipairs(ufo_config) do
-	table.insert(specs, spec)
-end
-
-for _, spec in ipairs(dap_config) do
-	table.insert(specs, spec)
-end
 
 -- Add other plugins
 table.insert(specs, { "nvim-lua/plenary.nvim", lazy = true })
@@ -31,35 +7,18 @@ table.insert(specs, { "nvim-lua/plenary.nvim", lazy = true })
 table.insert(specs, {
 	"nvim-telescope/telescope.nvim",
 	dependencies = { "nvim-lua/plenary.nvim" },
+	cmd = "Telescope",
 	keys = {
-		{
-			"<leader>ff",
-			function()
-				require("telescope.builtin").find_files()
-			end,
-			desc = "Find Files",
-		},
-		{
-			"<leader>fg",
-			function()
-				require("telescope.builtin").live_grep()
-			end,
-			desc = "Live Grep",
-		},
-		{
-			"<leader>fb",
-			function()
-				require("telescope.builtin").buffers()
-			end,
-			desc = "Buffers",
-		},
-		{
-			"<leader>fh",
-			function()
-				require("telescope.builtin").help_tags()
-			end,
-			desc = "Help Tags",
-		},
+		{ "<leader>ff", function() require("telescope.builtin").find_files() end, desc = "Find files" },
+		{ "<leader>fg", function() require("telescope.builtin").live_grep() end, desc = "Search text" },
+		{ "<leader>fb", function() require("telescope.builtin").buffers() end, desc = "Buffers" },
+		{ "<leader>fh", function() require("telescope.builtin").help_tags() end, desc = "Help" },
+		{ "<leader>fm", function() require("telescope.builtin").marks() end, desc = "Marks" },
+		{ "<leader>fo", function() require("telescope.builtin").oldfiles() end, desc = "Recent files" },
+		{ "<leader>fz", function() require("telescope.builtin").current_buffer_fuzzy_find() end, desc = "Search current buffer" },
+		{ "<leader>gc", function() require("telescope.builtin").git_commits() end, desc = "Git commits" },
+		{ "<leader>gt", function() require("telescope.builtin").git_status() end, desc = "Git status" },
+		{ "<leader>fa", function() require("telescope.builtin").find_files({ follow = true, no_ignore = true, hidden = true }) end, desc = "Find all files" },
 	},
 })
 
@@ -77,6 +36,8 @@ table.insert(specs, {
 -- Autopairs
 table.insert(specs, {
 	"windwp/nvim-autopairs",
+	event = "InsertEnter",
+	dependencies = { "hrsh7th/nvim-cmp" },
 	opts = {
 		fast_wrap = {},
 		disable_filetype = { "TelescopePrompt", "vim" },
@@ -105,9 +66,6 @@ table.insert(specs, {
 	"nvim-treesitter/nvim-treesitter",
 	lazy = false,
 	build = ":TSUpdate",
-    config = function()
-        -- require'nvim-treesitter'.install { 'c', 'cpp' }
-    end
 })
 
 -- Leap
@@ -153,39 +111,19 @@ table.insert(specs, {
 	event = "VeryLazy",
 	init = function()
 		vim.o.timeout = true
-		vim.o.timeoutlen = 100
+		vim.o.timeoutlen = 700
 	end,
 	config = function()
-		require("which-key").setup()
-	end,
-})
-
--- DAP (Debug Adapter Protocol)
-table.insert(specs, {
-	"mfussenegger/nvim-dap",
-	dependencies = {
-		-- UI for DAP
-		"rcarriga/nvim-dap-ui",
-		"nvim-neotest/nvim-nio",
-		-- Virtual text support
-		"theHamsta/nvim-dap-virtual-text",
-		-- C/C++/Rust debugger
-		"julianolf/nvim-dap-lldb",
-		-- Python debugger
-		"mfussenegger/nvim-dap-python",
-	},
-	keys = {
-		{ "<F5>", function() require("dap").continue() end, desc = "Debug: Continue" },
-		{ "<F10>", function() require("dap").step_over() end, desc = "Debug: Step Over" },
-		{ "<F11>", function() require("dap").step_into() end, desc = "Debug: Step Into" },
-		{ "<F12>", function() require("dap").step_out() end, desc = "Debug: Step Out" },
-		{ "<leader>b", function() require("dap").toggle_breakpoint() end, desc = "Debug: Toggle Breakpoint" },
-		{ "<leader>dr", function() require("dap").repl.open() end, desc = "Debug: Open REPL" },
-		{ "<leader>dl", function() require("dap").run_last() end, desc = "Debug: Run Last" },
-		{ "<leader>du", function() require("dapui").toggle() end, desc = "Debug: Toggle UI" },
-	},
-	config = function()
-		require("plugins.dap")
+		require("which-key").setup({ delay = 200, sort = { "alphanum" } })
+		require("which-key").add({
+			{ "<leader>c", group = "Code", icon = { icon = "󰅩", color = "cyan" }, mode = { "n", "x" } },
+			{ "<leader>d", group = "Debug", icon = { icon = "", color = "red" } },
+			{ "<leader>f", group = "Find", icon = { icon = "", color = "blue" } },
+			{ "<leader>g", group = "Git", icon = { icon = "", color = "orange" } },
+			{ "<leader>j", group = "Python REPL", icon = { icon = "", color = "yellow" }, mode = { "n", "x" } },
+			{ "<leader>r", group = "Run", icon = { icon = "", color = "green" } },
+			{ "<leader>x", group = "Diagnostics", icon = { icon = "", color = "purple" } },
+		})
 	end,
 })
 
