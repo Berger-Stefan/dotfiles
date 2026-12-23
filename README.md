@@ -55,16 +55,11 @@ Install tmux and clone TPM once if it is missing:
 git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 ```
 
-SessionX uses `fzf`, `fzf-tmux` and `bat`. On macOS, install these and the
-tmux-fingers binary with Homebrew:
-
-```sh
-brew install fzf bat morantron/tmux-fingers/tmux-fingers
-```
+SessionX uses `fzf`, `fzf-tmux` and `bat`. On macOS, run `brew install fzf bat`.
 
 After linking the dotfiles, start tmux and press `Ctrl-Space` followed by
-`Shift-I` to install the plugins. On Linux, follow the tmux-fingers setup
-prompt if its binary is missing.
+`Shift-I` to install the plugins. If tmux-fingers prompts for a binary,
+choose **Download binary** on Apple Silicon or Linux x86-64.
 
 A pink `PREFIX` label appears while tmux waits for the next key after
 `Ctrl-Space`. Press `F` to copy a highlighted match using its letter hint,
