@@ -11,6 +11,7 @@ The repository mirrors paths under `$HOME`, so a file like
 Included:
 
 - `.config/nvim`
+- `.tmux.conf` (prefix `Ctrl-Space`, Catppuccin Mocha)
 - `.config/sway`
 - `.config/i3`
 - `.config/waybar`
@@ -45,3 +46,14 @@ are moved to `~/.dotfiles-backup-YYYYMMDD-HHMMSS` before linking.
 
 - Dated backup files from the workstation are intentionally not tracked.
 - Neovim now lives under `.config/nvim` in this all-in-one layout.
+
+## tmux
+
+Install tmux and clone TPM once if it is missing:
+
+```sh
+git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+```
+
+After linking the dotfiles, start tmux and press `Ctrl-Space` followed by
+`Shift-I` to install the plugins.
