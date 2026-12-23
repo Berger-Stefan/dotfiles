@@ -61,6 +61,14 @@ After linking the dotfiles, start tmux and press `Ctrl-Space` followed by
 `Shift-I` to install the plugins. If tmux-fingers prompts for a binary,
 choose **Download binary** on Apple Silicon or Linux x86-64.
 
-A pink `PREFIX` label appears while tmux waits for the next key after
-`Ctrl-Space`. Press `F` to copy a highlighted match using its letter hint,
-or `S` to search and preview sessions with SessionX.
+With tmux 3.8, press `Ctrl-Space` to see the pink `PREFIX` label. After
+300 ms the status bar expands to show pane, window, tool and session keys.
+Use a shortcut immediately or while the hints are visible. Escape dismisses
+the panel. Press `Ctrl-Space` twice to send the prefix to a nested tmux.
+
+- `F` shows tmux-fingers hints. Type a letter to copy the highlighted match.
+- `S` opens SessionX with session previews.
+- `?` lists key bindings.
+
+The hints use a root binding for `Ctrl-Space` and forward the next key to
+tmux's prefix table. The built-in prefix option therefore reads `None`.
