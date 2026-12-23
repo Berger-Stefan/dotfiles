@@ -11,7 +11,7 @@ The repository mirrors paths under `$HOME`, so a file like
 Included:
 
 - `.config/nvim`
-- `.tmux.conf` (prefix `Ctrl-Space`, Catppuccin Mocha)
+- `.tmux.conf` (prefix `Ctrl-Space`, classic Monokai)
 - `.config/sway`
 - `.config/i3`
 - `.config/waybar`
